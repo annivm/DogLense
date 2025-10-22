@@ -1,8 +1,5 @@
-body {
-  background-color: lightgray;
-}
-
-
-.header-content {
+#root {
+  width: 100%;
+  margin: 0 auto;
   text-align: center;
 }

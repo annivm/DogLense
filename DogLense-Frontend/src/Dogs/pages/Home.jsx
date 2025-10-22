@@ -1,8 +1,10 @@
+import Header from "../components/Header";
+
 const Home = () => {
     return (
         <>
             <div>
-                <h2>DogLense</h2>
+                <h3>home</h3>
             </div>
         </>
     )
