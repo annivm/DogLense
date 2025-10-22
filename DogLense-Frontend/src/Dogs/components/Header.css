@@ -1,0 +1,30 @@
+.header-container {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+}
+
+.header-text {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin: 0;
+}
+
+.dog-icon {
+    width: 60px;
+    height: 60px;
+    margin: -10px;
+    margin-top: 10px;
+    padding: 0;
+    display: block;
+    object-fit: contain;
+}
+
+.line {
+    flex: 1;
+    height: 6px;
+    background-color: #A4C3B2;
+    margin-top: 10px;
+}
