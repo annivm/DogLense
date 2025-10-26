@@ -1,0 +1,7 @@
+.home-container {
+    display: flex;
+    background-color: #CCE3DE;
+    justify-content: center;
+    align-items: center;
+}
+

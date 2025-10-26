@@ -1,8 +1,8 @@
 import { BrowserRouter as Router, Redirect, Route, Switch } from 'react-router-dom';
-import Home from './Dogs/pages/Home';
-import Upload from './Dogs/pages/Upload';
-import Result from './Dogs/pages/Result';
-import Header from './Dogs/components/Header';
+import Home from './pages/Home';
+import Upload from './pages/Upload';
+import Result from './pages/Result';
+import Header from './components/Header/Header';
 
 import './App.css'
 
