@@ -11,7 +11,7 @@ const Result = () => {
                     <span>Photo</span>
                 </Card>
                 {/* TODO add correct text */}
-                <h3>I am --{}% sure this is a(n){} </h3>
+                <h3>I think this is a(n){} </h3>
             </div>
         </>
     )
