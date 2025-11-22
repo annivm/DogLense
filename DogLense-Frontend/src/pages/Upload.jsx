@@ -1,6 +1,5 @@
 import { useState, useRef } from 'react';
 import { useHistory } from 'react-router-dom/cjs/react-router-dom.min';
-import { Link } from 'react-router-dom/cjs/react-router-dom.min';
 import Card from '../components/Card/Card';
 import Button from '../components/Button/Button';
 
@@ -8,31 +7,68 @@ import './Upload.css';
 
 
 const Upload = () => {
+
     const [selectedImage, setSelectedImage] = useState(null);
     const [previewUrl, setPreviewUrl] = useState(null);
+    const [uploading, setUploading] = useState(false);
     const fileInputRef = useRef(null);
     const history = useHistory();
 
+    // käsittelee kuvan valinnan ja tallentaa sen stateen ja luo esikastelu-URL:in
     const handleImageSelect = (event) => {
         const file = event.target.files[0];
+
         if (file) {
             setSelectedImage(file);
-            const url = URL.createObjectURL(file);
-            setPreviewUrl(url);
+            const reader = new FileReader();
+            reader.onloadend = () => {
+                setPreviewUrl(reader.result);  // base64 string
+            };
+            reader.readAsDataURL(file);
+
         }
     };
 
+    // piilottaa input-kentän ja avaa tiedostonvalinta ikkunan
     const handleArrowClick = () => {
         fileInputRef.current.click();
     };
 
-    const handlePredict = () => {
+    // käsittelee kuvan lähetyksen backendille
+    const handlePredict = async () => {
         if (!selectedImage) return;
 
-        history.push('/dogs/result', {
-            imageUrl: previewUrl,
-            imageFile: selectedImage
-        });
+        setUploading(true);
+
+        try {
+            const formData = new FormData();
+            formData.append('file', selectedImage);
+
+            const response = await fetch('http://localhost:8080/upload', {
+                method: 'POST',
+                body: formData
+            });
+
+            if (!response.ok) {
+                throw new Error('Upload failed');
+            }
+
+            const data = await response.json();
+
+            history.push('/dogs/result', {
+                imageBase64: previewUrl,
+                imageFile: selectedImage,
+                prediction: data.prediction
+            });
+            console.log(previewUrl);
+
+
+        } catch (error) {
+            console.error('Error uploading image:', error);
+            alert('Failed to predict dog breed. Please try again.');
+        } finally {
+            setUploading(false);
+        }
     }
 
     return (
@@ -52,8 +88,7 @@ const Upload = () => {
                         <div className='arrow-triangle'></div>
                     </div>
                 </Card>
-
-                <Card className='photo-card'>
+                <Card>
                     {previewUrl ? (
                         <img
                             src={previewUrl}
@@ -65,11 +100,18 @@ const Upload = () => {
                 </Card>
             </div>
             <div className='upload-button'>
-                <Link to='/dogs/result'>
                     <Button onClick={handlePredict} disabled={!selectedImage}>
-                        PREDICT
+                          {uploading ? (
+                            <>
+                            PREDICTING
+                            <span className="dot dot1">.</span>
+                            <span className="dot dot2">.</span>
+                            <span className="dot dot3">.</span>
+                            </>
+                        ) : (
+                            'PREDICT'
+                        )}
                     </Button>
-                </Link>
             </div>
         </>
     )

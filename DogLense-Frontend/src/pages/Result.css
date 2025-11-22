@@ -1,0 +1,20 @@
+.photo-card {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 2rem;
+    margin: 4rem auto;
+    padding: 6rem 2rem;
+}
+
+img {
+    max-width: 100%;
+    max-height: 300px;
+    object-fit: contain;
+}
+
+.prediction-text {
+    margin: 2rem 0;
+    font-size: 1.5rem;
+}
