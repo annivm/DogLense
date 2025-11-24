@@ -11,9 +11,15 @@ const STATUS_CODES = {
 const express = require('express')
 const multer = require('multer')
 const spawn = require('child_process').spawn;
+const cors = require('cors');
 
 const app = express()
 const port = 8080;
+
+app.use(cors({
+  origin: 'http://localhost:5173'
+}));
+
 
 //tiedostojen varastointi uploads kansioon
 //tarkistaa että kansio olemassa ja nimeää tiedoston
@@ -37,7 +43,7 @@ app.post("/upload", upload.single("file"), (req, res) => {
   }
 
   //python skriptin suoritus
-  const pythonProcess = spawn('python3', ['../Model/model_test.py', req.file.path]);
+  const pythonProcess = spawn('python3', ['../Model/model_test_for_model_6.py', req.file.path]);
 
   pythonProcess.stdout.on('data', (data) => {
     output += data.toString();
