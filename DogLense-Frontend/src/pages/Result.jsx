@@ -28,18 +28,21 @@ const Result = () => {
     }, [imageUrl, prediction, history]);
 
     return (
-        <div>
-            <Card className="photo-card">
+        <>
+        <div className='result-container'>
+            <Card>
                 <img
+                    className='result-picture'
                     src={imageUrl}
                     alt="Your dog"
                 />
             </Card>
+        </div>
             <h3 className='prediction-text'>I think this is {formatBreed(prediction)}!</h3>
             <Button onClick={() => history.push('/dogs/upload')}>
                 Predict Another
             </Button>
-        </div>
+            </>
     );
 };
 
