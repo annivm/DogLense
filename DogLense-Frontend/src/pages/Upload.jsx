@@ -44,7 +44,7 @@ const Upload = () => {
             const formData = new FormData();
             formData.append('file', selectedImage);
 
-            const response = await fetch('http://localhost:8080/upload', {
+            const response = await fetch(`${import.meta.env.VITE_API_URL}/upload`, {
                 method: 'POST',
                 body: formData
             });
@@ -74,7 +74,7 @@ const Upload = () => {
     return (
         <>
             <div className='upload-cards'>
-                <Card className='upload-card'>
+                <Card>
                     <h3>Upload a photo of a dog</h3>
                     <input
                         ref={fileInputRef}
@@ -91,6 +91,7 @@ const Upload = () => {
                 <Card>
                     {previewUrl ? (
                         <img
+                            className='upload-picture'
                             src={previewUrl}
                             alt='Selected Dog Photo'
                         />
