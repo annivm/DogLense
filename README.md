@@ -1,5 +1,7 @@
 # DogLense
 
+This is a web application for predicting a dog breed from a photo. This application is made with React, Node js, Express and uses a model made with Python.
+
 ## Clone the repository
 
 `git pull https://github.com/ad-ra/DogLense.git` <br/>
