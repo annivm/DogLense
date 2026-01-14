@@ -4,7 +4,7 @@ This is a web application for predicting a dog breed from a photo. This applicat
 
 ## Clone the repository
 
-`git pull https://github.com/ad-ra/DogLense.git` <br/>
+`git pull https://github.com/annivm/DogLense.git` <br/>
 `cd DogLense`
 
 ## Create .env file in the DogLense-Frontend and add the following:
